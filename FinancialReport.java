@@ -27,7 +27,7 @@ public class FinancialReport {
 
         // Display report
         System.out.println("\n===== FINANCIAL & VACANCY REPORT =====");
-        System.out.println("Total Income Collected: PHP " + totalIncome);
+        System.out.printf("Total Income Collected: PHP %.2f%n", totalIncome);
         System.out.println("\nUnpaid Tenants:");
         System.out.println(unpaidList.isEmpty() ? "None" : unpaidList);
         System.out.println("Vacant Rooms:");
