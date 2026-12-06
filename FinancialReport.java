@@ -1,8 +1,4 @@
-/**
- * MODULE 5: Financial and Vacancy Report
- * Java concepts: for/while loops, accumulator variables, if-else
- * Flowchart: Diagram 5
- */
+
 public class FinancialReport {
 
     public static void show() {
@@ -20,12 +16,9 @@ public class FinancialReport {
             }
         }
 
-        // Loop through rooms: list vacant
         for (int j = 0; j < Data.roomCount; j++) {
-            // TODO: if Data.roomStatus[j] is "Vacant" -> add Data.roomNumbers[j] to vacantList
         }
 
-        // Display report
         System.out.println("\n===== FINANCIAL & VACANCY REPORT =====");
         System.out.printf("Total Income Collected: PHP %.2f%n", totalIncome);
         System.out.println("\nUnpaid Tenants:");
