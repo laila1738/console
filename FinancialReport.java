@@ -6,7 +6,6 @@ public class FinancialReport {
         String unpaidList = "";
         String vacantList = "";
 
-        // Loop through tenants: accumulate Paid, list Unpaid
         for (int i = 0; i < Data.tenantCount; i++) {
             if (Data.tenants[i][Data.STATUS].equals("Paid")) {
                 totalIncome += Double.parseDouble(Data.tenants[i][Data.TOTAL_BILL]);
