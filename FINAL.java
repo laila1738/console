@@ -57,17 +57,27 @@ public class Main {
     }
 
     // NEW: Prevent blank inputs
-    static String readNonEmptyString(Scanner sc, String prompt) {
+  static String readNonEmptyString(Scanner sc, String prompt) {
         while (true) {
             System.out.print(prompt);
             String input = sc.nextLine().trim();
-            if (!input.isEmpty()) {
-                return input;
+            
+            // 1. Check if blank
+            if (input.isEmpty()) {
+                System.out.println("Input cannot be blank. Try again.");
+                continue;
             }
-            System.out.println("Input cannot be blank. Try again.");
+            
+            // 2. Check if it contains numbers
+            if (hasDigits(input)) {
+                System.out.println("Input cannot contain numbers. Try again.");
+                continue;
+            }
+            
+            return input;
         }
     }
-
+    
     static int readInt(Scanner sc) {
         while (true) {
             try {
