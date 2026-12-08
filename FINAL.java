@@ -32,10 +32,6 @@ public class Main {
     public static String[][] tenants = new String[MAX_TENANTS][COLUMNS];
     public static int tenantCount = 0;
 
-    // ==========================================
-    // HELPER METHODS
-    // ==========================================
-    
     /** Balik sa index sa room sa roomNumbers */
     public static int findRoom(String roomNo) {
         for (int i = 0; i < roomCount; i++) {
@@ -56,19 +52,16 @@ public class Main {
         return -1;
     }
 
-    // NEW: Prevent blank inputs
   static String readNonEmptyString(Scanner sc, String prompt) {
         while (true) {
             System.out.print(prompt);
             String input = sc.nextLine().trim();
             
-            // 1. Check if blank
             if (input.isEmpty()) {
                 System.out.println("Input cannot be blank. Try again.");
                 continue;
             }
-            
-            // 2. Check if it contains numbers
+
             if (hasDigits(input)) {
                 System.out.println("Input cannot contain numbers. Try again.");
                 continue;
@@ -132,6 +125,7 @@ public class Main {
         }
         return false;
     }
+    
     /* MODULE 1 - katong naa github */
 
     static Scanner sc = new Scanner(System.in);
