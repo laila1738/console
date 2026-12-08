@@ -1,5 +1,6 @@
 import java.util.Scanner;
 
+
 public class Main {
 
 
@@ -32,67 +33,53 @@ public class Main {
     public static String[][] tenants = new String[MAX_TENANTS][COLUMNS];
     public static int tenantCount = 0;
 
-    // Safe input helpers: keep asking until the user enters a valid number.
-    private static int readInt(Scanner sc) {
-        while (true) {
-            try {
-                return Integer.parseInt(sc.nextLine().trim());
-            } catch (NumberFormatException e) {
-                System.out.print("Invalid input. Enter a whole number: ");
-            }
-        }
-    }
-
-    private static double readDouble(Scanner sc) {
-        while (true) {
-            try {
-                double value = Double.parseDouble(sc.nextLine().trim());
-                if (Double.isFinite(value)) return value;
-            } catch (NumberFormatException e) {
-                // Ask again below.
-            }
-            System.out.print("Invalid input. Enter a valid number: ");
-        }
-    }
-
-    private static double readNonNegativeDouble(Scanner sc, String prompt) {
-        while (true) {
-            System.out.print(prompt);
-            double value = readDouble(sc);
-            if (value >= 0) return value;
-            System.out.println("Amount cannot be negative. Please try again.");
-        }
-    }
-
-    private static int readYesNo(Scanner sc, String prompt) {
-        while (true) {
-            System.out.print(prompt);
-            int value = readInt(sc);
-            if (value == 0 || value == 1) return value;
-            System.out.println("Please enter 1 for YES or 0 for NO.");
-        }
-    }
-
-    // Helper methods
+    // helper methods
     /** balik sa index sa room sa roomNumbers*/
-    public static int findRoom(String roomNo) {
-        for (int i = 0; i < roomCount; i++) {
-            if (roomNumbers[i].equals(roomNo)) {
-                return i;
-            }
+   static int readInt(Scanner sc) {
+    while (true) {
+        try {
+            return Integer.parseInt(sc.nextLine().trim());
+        } catch (NumberFormatException e) {
+            System.out.print("Invalid number. Try again: ");
         }
-        return -1;
     }
+}
 
-    /** index of tenant return */
-    public static int findTenant(String key) {
-        for (int i = 0; i < tenantCount; i++) {
-            if (tenants[i][NAME].equalsIgnoreCase(key) || tenants[i][ROOM].equals(key)) {
-                return i;
-            }
+static double readDouble(Scanner sc) {
+    while (true) {
+        try {
+            return Double.parseDouble(sc.nextLine().trim());
+        } catch (NumberFormatException e) {
+            System.out.print("Invalid number. Try again: ");
         }
-        return -1;
     }
+}
+
+static int readYesNo(Scanner sc, String prompt) {
+    while (true) {
+        System.out.print(prompt);
+        try {
+            int v = Integer.parseInt(sc.nextLine().trim());
+            if (v == 0 || v == 1) return v;
+            System.out.println("Enter 1 (YES) or 0 (NO).");
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input. Enter 1 or 0.");
+        }
+    }
+}
+
+static double readNonNegativeDouble(Scanner sc, String prompt) {
+    while (true) {
+        System.out.print(prompt);
+        try {
+            double v = Double.parseDouble(sc.nextLine().trim());
+            if (v >= 0) return v;
+            System.out.println("Value must be non-negative.");
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid number. Try again.");
+        }
+    }
+}
 
     /* MODULE 1 - katong naa github */
 
@@ -188,10 +175,6 @@ public class Main {
         System.out.println("---Add/Delete Room---");
         System.out.print("Input room number: ");
         String roomNo = sc.nextLine().trim();
-        if (roomNo.isEmpty()) {
-            System.out.println("Room number cannot be empty.");
-            continue;
-        }
 
         System.out.println("1 = Add Room");
         System.out.println("2 = Delete Room");
@@ -379,6 +362,19 @@ public class Main {
         System.out.println("1 = Vacant\n2 = Occupied");
         int choice = readInt(sc);
         
+// if naa gihapon tao sa sulod kay iblock       
+        boolean hasTenant = false;
+        for (int i = 0; i < tenantCount; i++) {
+        if (tenants[i][ROOM].equals(roomNo)) {
+            hasTenant = true;
+            break;
+        }
+    }
+        if (hasTenant) {
+            System.out.println("Cannot mark Vacant: room still has an assigned tenant.");
+            System.out.println("Remove/reassign the tenant first.");
+            return;
+    }
 // confirmation if vacant o occupied
         if (choice == 1) {
             System.out.println("Confirm status update to 'Vacant' ?");
@@ -387,17 +383,6 @@ public class Main {
        
        // vacant
             if (confirm == 1){
-                boolean hasTenant = false;
-                for (int i = 0; i < tenantCount; i++) {
-                    if (tenants[i][ROOM].equals(roomNo)) {
-                        hasTenant = true;
-                        break;
-                    }
-                }
-                if (hasTenant) {
-                    System.out.println("Cannot mark this room Vacant because a tenant is assigned to it. Update or delete the tenant first.");
-                    return;
-                }
                 roomStatus[findRoom] = "Vacant";
                 System.out.println("Room status updated to Vacant");
                 return;
@@ -489,10 +474,6 @@ public class Main {
     static void addTenant(Scanner sc) {
         System.out.print("Enter tenant name: ");
         String name = sc.nextLine().trim();
-        if (name.isEmpty()) {
-            System.out.println("Tenant name cannot be empty.");
-            return;
-        }
         System.out.print("Enter room number: ");
         String roomNo = sc.nextLine().trim();
 
@@ -664,6 +645,7 @@ public class Main {
             System.out.print("Enter current meter reading: ");
             currentReading = readDouble(sc);
 
+
             // gi-fix nako kay >= to imoha ganinaaaa
             if (currentReading < prevReading) {
                 System.out.println("Error! Current reading cannot be lower than previous reading.");
@@ -679,6 +661,7 @@ public class Main {
             addOn += LAPTOP_FEE;
         }
 
+
         if (readYesNo(sc, "Has a Multi-Cooker? (1 = YES, 0 = NO): ") == 1) {
             addOn += MULTI_COOKER_FEE;
         }
@@ -686,14 +669,14 @@ public class Main {
         // if naa pay lain nga appliances ang tenant
         int more = readYesNo(sc, "More appliance? (1 = YES, 0 = NO): ");
         while (more == 1) {
-            addOn += 100; // Additional appliance fee
+            addOn += 100; // Nagbutang lang ko og 100 nga fee kada extra appliance
             more = readYesNo(sc, "More appliance? (1 = YES, 0 = NO): ");
         }
 
         // total sa tanan
         double totalBill = baseRent + waterFee + wifiFee + electricBill + addOn;
 
-        // Store the calculated bill. Advance the meter reading only after full payment.
+        // I-update ang record sa tenant didto sa Data class
         tenants[index][APPLIANCE_FEE] = String.valueOf(addOn);
         tenants[index][TOTAL_BILL] = String.valueOf(totalBill);
 
@@ -705,13 +688,12 @@ public class Main {
         System.out.printf("Wi-Fi Fee   : %.2f%n", wifiFee);
         System.out.printf("Electricity : %.2f (%.2f kWh x %.0f)%n", electricBill, kWh, (double) RATE_PER_KWH);
         System.out.printf("Add-ons     : %.2f%n", addOn);
-        System.out.println("------------------------------");
+        System.out.println("--");
         System.out.printf("TOTAL BILL  : %.2f%n", totalBill);
         System.out.println();
 
         // change 
-        System.out.print("Enter payment amount: ");
-        double payment = readDouble(sc);
+        double payment = readNonNegativeDouble(sc, "Enter payment amount: ");
         double change = 0; // para magamit pa sa ubos
 
         if (payment >= totalBill) {
