@@ -32,6 +32,47 @@ public class Main {
     public static String[][] tenants = new String[MAX_TENANTS][COLUMNS];
     public static int tenantCount = 0;
 
+    // Safe input helpers: keep asking until the user enters a valid number.
+    private static int readInt(Scanner sc) {
+        while (true) {
+            try {
+                return Integer.parseInt(sc.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.print("Invalid input. Enter a whole number: ");
+            }
+        }
+    }
+
+    private static double readDouble(Scanner sc) {
+        while (true) {
+            try {
+                double value = Double.parseDouble(sc.nextLine().trim());
+                if (Double.isFinite(value)) return value;
+            } catch (NumberFormatException e) {
+                // Ask again below.
+            }
+            System.out.print("Invalid input. Enter a valid number: ");
+        }
+    }
+
+    private static double readNonNegativeDouble(Scanner sc, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            double value = readDouble(sc);
+            if (value >= 0) return value;
+            System.out.println("Amount cannot be negative. Please try again.");
+        }
+    }
+
+    private static int readYesNo(Scanner sc, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            int value = readInt(sc);
+            if (value == 0 || value == 1) return value;
+            System.out.println("Please enter 1 for YES or 0 for NO.");
+        }
+    }
+
     // Helper methods
     /** balik sa index sa room sa roomNumbers*/
     public static int findRoom(String roomNo) {
@@ -83,7 +124,7 @@ public class Main {
             System.out.println("5. Exit");
             System.out.print("Enter option: ");
             try {
-                choice = Integer.parseInt(sc.nextLine().trim());
+                choice = readInt(sc);
             } catch (NumberFormatException e) {
                 choice = -1; // padulong ni invalid option
             }
@@ -124,7 +165,7 @@ public class Main {
             System.out.println("3 = Update Room Status");
             System.out.println("4 = Exit");
             System.out.print("Choose option: ");
-            choice = Integer.parseInt(sc.nextLine().trim());
+            choice = readInt(sc);
 
             if (choice == 1) {
                 addOrDeleteRoom(sc);
@@ -147,11 +188,15 @@ public class Main {
         System.out.println("---Add/Delete Room---");
         System.out.print("Input room number: ");
         String roomNo = sc.nextLine().trim();
+        if (roomNo.isEmpty()) {
+            System.out.println("Room number cannot be empty.");
+            continue;
+        }
 
         System.out.println("1 = Add Room");
         System.out.println("2 = Delete Room");
         System.out.print("Input number: ");
-        int choice = Integer.parseInt(sc.nextLine().trim());
+        int choice = readInt(sc);
             
 // add room ra
         if (choice == 1) {
@@ -168,7 +213,7 @@ public class Main {
                 System.out.println ("Room already exist");
                 System.out.println("Return to main menu?");
                 System.out.println("1 = Yes\n2 = No");
-                int returnBack = Integer.parseInt(sc.nextLine().trim());
+                int returnBack = readInt(sc);
                 if (returnBack == 1){
                     return;
                 } 
@@ -178,7 +223,7 @@ public class Main {
  // confirmation
                System.out.println("Add room confirm?");
                System.out.println("1 = Yes\n2 = No");
-               int confirm = Integer.parseInt(sc.nextLine().trim());
+               int confirm = readInt(sc);
                
                    if (confirm == 1){ // dungag room
                        
@@ -187,7 +232,7 @@ public class Main {
                    System.out.println("Array is already full");
                    System.out.println("Return to main menu?");
                    System.out.println("1 = Yes\n2 = No");
-                   int returnBack = Integer.parseInt(sc.nextLine().trim());
+                   int returnBack = readInt(sc);
                    if (returnBack == 1){
                        return;
                    }
@@ -204,7 +249,7 @@ public class Main {
                    if (confirm == 2) { // dili mag-add
                        System.out.println("Return to main menu?");
                        System.out.println("1 = Yes\n2 = No");
-                       int returnBack = Integer.parseInt(sc.nextLine().trim());
+                       int returnBack = readInt(sc);
                        if (returnBack == 1){
                            return;
                        }
@@ -230,7 +275,7 @@ public class Main {
                 System.out.println("Room doesn't exist");
                 System.out.println("Return to main menu?");
                 System.out.println("1 = Yes\n2 = No");
-                int returnBack = Integer.parseInt(sc.nextLine().trim());
+                int returnBack = readInt(sc);
                 if (returnBack == 1){
                     return;
                 }
@@ -242,7 +287,7 @@ public class Main {
                 System.out.println("Room is occupied, cannot delete");
                 System.out.println("Return to main menu?");
                 System.out.println("1 = Yes\n2 = No");
-                int returnBack = Integer.parseInt(sc.nextLine().trim());
+                int returnBack = readInt(sc);
                 if (returnBack == 1){
                     return;
                 }
@@ -252,7 +297,7 @@ public class Main {
 // confirmation?
             System.out.println("Delete room confirm?");
             System.out.println("1 = Yes\n2 = No");
-            int confirm = Integer.parseInt(sc.nextLine().trim());
+            int confirm = readInt(sc);
             
             if (confirm == 1){ //yes
                 for (int i = findRoom; i <(roomCount -1); i++) {
@@ -267,7 +312,7 @@ public class Main {
             if (confirm == 2){ //no 
                 System.out.println("Return to main menu?");
                    System.out.println("1 = Yes\n2 = No");
-                   int returnBack = Integer.parseInt(sc.nextLine().trim());
+                   int returnBack = readInt(sc);
                    if (returnBack == 1){
                        return;
                    }
@@ -279,7 +324,7 @@ public class Main {
             System.out.println("Invalid option.");
             System.out.println("Return to main menu?");
             System.out.println("1 = Yes\n2 = No");
-            int returnBack = Integer.parseInt(sc.nextLine().trim());
+            int returnBack = readInt(sc);
             if (returnBack == 1){
                 return;
             }
@@ -332,16 +377,27 @@ public class Main {
  // update to?
         System.out.println("Update room status to?");
         System.out.println("1 = Vacant\n2 = Occupied");
-        int choice = Integer.parseInt(sc.nextLine().trim());
+        int choice = readInt(sc);
         
 // confirmation if vacant o occupied
         if (choice == 1) {
             System.out.println("Confirm status update to 'Vacant' ?");
             System.out.println("1 = Yes\n2 = No");
-            int confirm = Integer.parseInt(sc.nextLine().trim());
+            int confirm = readInt(sc);
        
        // vacant
             if (confirm == 1){
+                boolean hasTenant = false;
+                for (int i = 0; i < tenantCount; i++) {
+                    if (tenants[i][ROOM].equals(roomNo)) {
+                        hasTenant = true;
+                        break;
+                    }
+                }
+                if (hasTenant) {
+                    System.out.println("Cannot mark this room Vacant because a tenant is assigned to it. Update or delete the tenant first.");
+                    return;
+                }
                 roomStatus[findRoom] = "Vacant";
                 System.out.println("Room status updated to Vacant");
                 return;
@@ -351,7 +407,7 @@ public class Main {
             if (confirm == 2){
                 System.out.println("Return to main menu?");
                 System.out.println("1 = Yes\n2 = No");
-                int returnBack = Integer.parseInt(sc.nextLine().trim());
+                int returnBack = readInt(sc);
                 if (returnBack ==1 ){
                     return;
                 }
@@ -363,7 +419,7 @@ public class Main {
         } else if (choice == 2){
             System.out.println("Confirm status update to 'Occupied' ?");
             System.out.println("1 = Yes\n2 = No");
-            int confirm = Integer.parseInt(sc.nextLine().trim());
+            int confirm = readInt(sc);
             
        // occupied
             if (confirm == 1){
@@ -376,7 +432,7 @@ public class Main {
             if (confirm == 2){
                 System.out.println("Return to main menu?");
                 System.out.println("1 = Yes\n2 = No");
-                int returnBack = Integer.parseInt(sc.nextLine().trim());
+                int returnBack = readInt(sc);
                 if (returnBack == 1){
                     return;
                 }
@@ -389,7 +445,7 @@ public class Main {
             System.out.println("Invalid Option.");
             System.out.println("Return to main menu?");
                    System.out.println("1 = Yes\n2 = No");
-                   int returnBack = Integer.parseInt(sc.nextLine().trim());
+                   int returnBack = readInt(sc);
                    if (returnBack == 1){
                        return;
                    }
@@ -412,7 +468,7 @@ public class Main {
             System.out.println("4. Exit");
             System.out.print("Enter choice: ");
 
-            choice = Integer.parseInt(sc.nextLine().trim());
+            choice = readInt(sc);
 
 
             if (choice == 1) {
@@ -433,6 +489,10 @@ public class Main {
     static void addTenant(Scanner sc) {
         System.out.print("Enter tenant name: ");
         String name = sc.nextLine().trim();
+        if (name.isEmpty()) {
+            System.out.println("Tenant name cannot be empty.");
+            return;
+        }
         System.out.print("Enter room number: ");
         String roomNo = sc.nextLine().trim();
 
@@ -456,12 +516,9 @@ public class Main {
         }
 
         // base charges/ monthly fees
-        System.out.print("Enter Base Rent: ");
-        String baseRent = sc.nextLine().trim();
-        System.out.print("Enter Water Fee: ");
-        String waterFee = sc.nextLine().trim();
-        System.out.print("Enter WiFi Fee: ");
-        String wifiFee = sc.nextLine().trim();
+        String baseRent = String.valueOf(readNonNegativeDouble(sc, "Enter Base Rent: "));
+        String waterFee = String.valueOf(readNonNegativeDouble(sc, "Enter Water Fee: "));
+        String wifiFee = String.valueOf(readNonNegativeDouble(sc, "Enter WiFi Fee: "));
 
         int row = tenantCount;
         if (tenants[row] == null) {
@@ -517,7 +574,7 @@ public class Main {
 
         // namili if e update or delete ang tenant
         System.out.println("1. Update  2. Delete");
-        int choice = Integer.parseInt(sc.nextLine().trim());
+        int choice = readInt(sc);
 
         if (choice == 1) {
           // Keep track of previous room in case na momove ang tenant sa other room
@@ -549,12 +606,9 @@ public class Main {
             }
 
             // updated fees
-            System.out.print("Enter new Base Rent: ");
-            String newBaseRent = sc.nextLine().trim();
-            System.out.print("Enter new Water Fee: ");
-            String newWaterFee = sc.nextLine().trim();
-            System.out.print("Enter new WiFi Fee: ");
-            String newWifiFee = sc.nextLine().trim();
+            String newBaseRent = String.valueOf(readNonNegativeDouble(sc, "Enter new Base Rent: "));
+            String newWaterFee = String.valueOf(readNonNegativeDouble(sc, "Enter new Water Fee: "));
+            String newWifiFee = String.valueOf(readNonNegativeDouble(sc, "Enter new WiFi Fee: "));
 
             // save ang kadtong gi update na info sa tenant
             tenants[index][NAME] = newName;
@@ -608,7 +662,7 @@ public class Main {
         double currentReading;
         do {
             System.out.print("Enter current meter reading: ");
-            currentReading = Double.parseDouble(sc.nextLine());
+            currentReading = readDouble(sc);
 
             // gi-fix nako kay >= to imoha ganinaaaa
             if (currentReading < prevReading) {
@@ -621,30 +675,25 @@ public class Main {
         double electricBill = kWh * RATE_PER_KWH;
 
         // naay extra nga appliances para sa add-ons?
-        System.out.print("Has a Laptop? (1 = YES, 0 = NO): ");
-        if (Integer.parseInt(sc.nextLine()) == 1) {
+        if (readYesNo(sc, "Has a Laptop? (1 = YES, 0 = NO): ") == 1) {
             addOn += LAPTOP_FEE;
         }
 
-        System.out.print("Has a Multi-Cooker? (1 = YES, 0 = NO): ");
-        if (Integer.parseInt(sc.nextLine()) == 1) {
+        if (readYesNo(sc, "Has a Multi-Cooker? (1 = YES, 0 = NO): ") == 1) {
             addOn += MULTI_COOKER_FEE;
         }
 
         // if naa pay lain nga appliances ang tenant
-        System.out.print("More appliance? (1 = YES, 0 = NO): ");
-        int more = Integer.parseInt(sc.nextLine());
+        int more = readYesNo(sc, "More appliance? (1 = YES, 0 = NO): ");
         while (more == 1) {
-            addOn += 100; // Nagbutang lang ko og 100 nga fee kada extra appliance
-            System.out.print("More appliance? (1 = YES, 0 = NO): ");
-            more = Integer.parseInt(sc.nextLine());
+            addOn += 100; // Additional appliance fee
+            more = readYesNo(sc, "More appliance? (1 = YES, 0 = NO): ");
         }
 
         // total sa tanan
         double totalBill = baseRent + waterFee + wifiFee + electricBill + addOn;
 
-        // I-update ang record sa tenant didto sa Data class
-        tenants[index][PREV_READING] = String.valueOf(currentReading);
+        // Store the calculated bill. Advance the meter reading only after full payment.
         tenants[index][APPLIANCE_FEE] = String.valueOf(addOn);
         tenants[index][TOTAL_BILL] = String.valueOf(totalBill);
 
@@ -656,17 +705,18 @@ public class Main {
         System.out.printf("Wi-Fi Fee   : %.2f%n", wifiFee);
         System.out.printf("Electricity : %.2f (%.2f kWh x %.0f)%n", electricBill, kWh, (double) RATE_PER_KWH);
         System.out.printf("Add-ons     : %.2f%n", addOn);
-        System.out.println(--");
+        System.out.println("------------------------------");
         System.out.printf("TOTAL BILL  : %.2f%n", totalBill);
         System.out.println();
 
         // change 
         System.out.print("Enter payment amount: ");
-        double payment = Double.parseDouble(sc.nextLine());
+        double payment = readDouble(sc);
         double change = 0; // para magamit pa sa ubos
 
         if (payment >= totalBill) {
             tenants[index][STATUS] = "Paid";
+            tenants[index][PREV_READING] = String.valueOf(currentReading);
             change = payment - totalBill;
             System.out.printf("CHANGE: %.2f%n", change);
         } else {
