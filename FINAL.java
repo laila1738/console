@@ -1,8 +1,7 @@
+package com.mycompany.main;
 import java.util.Scanner;
 
 public class Main {
-
-
     // main constants and shared data
     public static final String OWNER_PASSWORD = "xxx123xx@"; 
     public static final int MAX_ROOMS = 20;
@@ -34,52 +33,73 @@ public class Main {
 
     // helper methods
     /** balik sa index sa room sa roomNumbers*/
-   static int readInt(Scanner sc) {
-    while (true) {
-        try {
-            return Integer.parseInt(sc.nextLine().trim());
-        } catch (NumberFormatException e) {
-            System.out.print("Invalid number. Try again: ");
+    // helper methods
+    
+    /** balik sa index sa room sa roomNumbers*/
+    public static int findRoom(String roomNo) {
+        for (int i = 0; i < roomCount; i++) {
+            if (roomNumbers[i].equals(roomNo)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public static int findTenant(String key) {
+        for (int i = 0; i < tenantCount; i++) {
+            if (tenants[i][NAME].equalsIgnoreCase(key) || tenants[i][ROOM].equals(key)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    static int readInt(Scanner sc) {
+        while (true) {
+            try {
+                return Integer.parseInt(sc.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.print("Invalid number. Try again: ");
+            }
         }
     }
-}
 
-static double readDouble(Scanner sc) {
-    while (true) {
-        try {
-            return Double.parseDouble(sc.nextLine().trim());
-        } catch (NumberFormatException e) {
-            System.out.print("Invalid number. Try again: ");
+    static double readDouble(Scanner sc) {
+        while (true) {
+            try {
+                return Double.parseDouble(sc.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.print("Invalid number. Try again: ");
+            }
         }
     }
-}
 
-static int readYesNo(Scanner sc, String prompt) {
-    while (true) {
-        System.out.print(prompt);
-        try {
-            int v = Integer.parseInt(sc.nextLine().trim());
-            if (v == 0 || v == 1) return v;
-            System.out.println("Enter 1 (YES) or 0 (NO).");
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid input. Enter 1 or 0.");
+    static int readYesNo(Scanner sc, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            try {
+                int v = Integer.parseInt(sc.nextLine().trim());
+                if (v == 0 || v == 1) return v;
+                System.out.println("Enter 1 (YES) or 0 (NO).");
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Enter 1 or 0.");
+            }
         }
     }
-}
 
-static double readNonNegativeDouble(Scanner sc, String prompt) {
-    while (true) {
-        System.out.print(prompt);
-        try {
-            double v = Double.parseDouble(sc.nextLine().trim());
-            if (v >= 0) return v;
-            System.out.println("Value must be non-negative.");
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid number. Try again.");
+    static double readNonNegativeDouble(Scanner sc, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            try {
+                double v = Double.parseDouble(sc.nextLine().trim());
+                if (v >= 0) return v;
+                System.out.println("Value must be non-negative.");
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid number. Try again.");
+            }
         }
     }
-}
-
+    
     /* MODULE 1 - katong naa github */
 
     static Scanner sc = new Scanner(System.in);
@@ -333,87 +353,102 @@ static double readNonNegativeDouble(Scanner sc, String prompt) {
 
     // update room status
 
+
     static void updateRoomStatus(Scanner sc) {
         while (true) { 
-        System.out.println("\n--- Update Room Status ---");
-        System.out.print("Input room number: ");
-        String roomNo = sc.nextLine().trim();
-        
-        
- // exist?
-        boolean roomExisting = false;
-        int findRoom = -1;
-        for (int i = 0; i < roomCount; i++) {
-            if (roomNumbers[i].equals(roomNo)) {
-                roomExisting = true;
-                findRoom = i;
-                break;
-            }
-        }
-        if (!roomExisting) {
-            System.out.println("Room doesn't exist.");
-            continue;
-        }
- 
- 
- // update to?
-        System.out.println("Update room status to?");
-        System.out.println("1 = Vacant\n2 = Occupied");
-        int choice = readInt(sc);
-        
-// if naa gihapon tao sa sulod kay iblock       
-        boolean hasTenant = false;
-        for (int i = 0; i < tenantCount; i++) {
-        if (tenants[i][ROOM].equals(roomNo)) {
-            hasTenant = true;
-            break;
-        }
-    }
-        if (hasTenant) {
-            System.out.println("Cannot mark Vacant: room still has an assigned tenant.");
-            System.out.println("Remove/reassign the tenant first.");
-            return;
-    }
-// confirmation if vacant o occupied
-        if (choice == 1) {
-            System.out.println("Confirm status update to 'Vacant' ?");
-            System.out.println("1 = Yes\n2 = No");
-            int confirm = readInt(sc);
-       
-       // vacant
-            if (confirm == 1){
-                roomStatus[findRoom] = "Vacant";
-                System.out.println("Room status updated to Vacant");
-                return;
-            }
+            System.out.println("\n--- Update Room Status ---");
+            System.out.print("Input room number: ");
+            String roomNo = sc.nextLine().trim();
             
-        // return og di
-            if (confirm == 2){
-                System.out.println("Return to main menu?");
-                System.out.println("1 = Yes\n2 = No");
-                int returnBack = readInt(sc);
-                if (returnBack ==1 ){
-                    return;
+            
+            // exist?
+            boolean roomExisting = false;
+            int findRoom = -1;
+            for (int i = 0; i < roomCount; i++) {
+                if (roomNumbers[i].equals(roomNo)) {
+                    roomExisting = true;
+                    findRoom = i;
+                    break;
                 }
+            }
+            if (!roomExisting) {
+                System.out.println("Room doesn't exist.");
                 continue;
             }
+     
+     
+            // update to?
+            System.out.println("Update room status to?");
+            System.out.println("1 = Vacant\n2 = Occupied");
+            int choice = readInt(sc);
             
+            if (choice == 1) {
+                // if naa gihapon tao sa sulod kay iblock       
+                boolean hasTenant = false;
+                for (int i = 0; i < tenantCount; i++) {
+                    if (tenants[i][ROOM].equals(roomNo)) {
+                        hasTenant = true;
+                        break;
+                    }
+                }
+                if (hasTenant) {
+                    System.out.println("Cannot mark Vacant: room still has an assigned tenant.");
+                    System.out.println("Remove/reassign the tenant first.");
+                    return;
+                }
+
+                // confirmation if vacant o occupied
+                System.out.println("Confirm status update to 'Vacant' ?");
+                System.out.println("1 = Yes\n2 = No");
+                int confirm = readInt(sc); // <-- Gi-dungag nako ni diri
+           
+                // vacant
+                if (confirm == 1){
+                    roomStatus[findRoom] = "Vacant";
+                    System.out.println("Room status updated to Vacant");
+                    return;
+                }
+                
+                // return og di
+                if (confirm == 2){
+                    System.out.println("Return to main menu?");
+                    System.out.println("1 = Yes\n2 = No");
+                    int returnBack = readInt(sc);
+                    if (returnBack ==1 ){
+                        return;
+                    }
+                    continue;
+                }
+                
+                
+            //occupied status confim?       
+            } else if (choice == 2){
+                System.out.println("Confirm status update to 'Occupied' ?");
+                System.out.println("1 = Yes\n2 = No");
+                int confirm = readInt(sc);
+                
+                // occupied
+                if (confirm == 1){
+                    roomStatus[findRoom] = "Occupied";
+                    System.out.println("Room status updated to Occupied");
+                    return;
+                }
+                
+                // og di, return
+                if (confirm == 2){
+                    System.out.println("Return to main menu?");
+                    System.out.println("1 = Yes\n2 = No");
+                    int returnBack = readInt(sc);
+                    if (returnBack == 1){
+                        return;
+                    }
+                    continue;
+                }
+                
+            // invalid opt
             
- //occupied status confim?       
-        } else if (choice == 2){
-            System.out.println("Confirm status update to 'Occupied' ?");
-            System.out.println("1 = Yes\n2 = No");
-            int confirm = readInt(sc);
-            
-       // occupied
-            if (confirm == 1){
-                roomStatus[findRoom] = "Occupied";
-                System.out.println("Room status updated to Occupied");
-                return;
-            }
-            
-       // og di, return
-            if (confirm == 2){
+            } else {
+                System.out.println("Invalid Option.");
                 System.out.println("Return to main menu?");
                 System.out.println("1 = Yes\n2 = No");
                 int returnBack = readInt(sc);
@@ -422,21 +457,8 @@ static double readNonNegativeDouble(Scanner sc, String prompt) {
                 }
                 continue;
             }
-            
- // invalid opt
-        
-        } else {
-            System.out.println("Invalid Option.");
-            System.out.println("Return to main menu?");
-                   System.out.println("1 = Yes\n2 = No");
-                   int returnBack = readInt(sc);
-                   if (returnBack == 1){
-                       return;
-                   }
-                   continue;
         }
     }
-}
 
     /* MODULE 3 - katong naa github */
 
