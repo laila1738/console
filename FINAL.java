@@ -113,7 +113,15 @@ public class Main {
             }
         }
     }
-    
+
+    static boolean hasDigits(String str) {
+        for (int i = 0; i < str.length(); i++) {
+            if (Character.isDigit(str.charAt(i))) {
+                return true;
+            }
+        }
+        return false;
+    }
     /* MODULE 1 - katong naa github */
 
     static Scanner sc = new Scanner(System.in);
