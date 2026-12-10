@@ -700,7 +700,6 @@ public class Main {
         // change 
         double payment = readNonNegativeDouble(sc, "Enter payment amount: ");
         double change = 0;
-        double balance = 0;
 
         if (payment >= totalBill) {
             tenants[index][STATUS] = "Paid";
@@ -708,9 +707,8 @@ public class Main {
             change = payment - totalBill;
             System.out.printf("CHANGE: %.2f%n", change);
         } else {
-            balance = totalBill - payment;
             tenants[index][STATUS] = "Unpaid";
-            System.out.println("Insufficient Payment.");
+            System.out.println("Insufficient Payment. Please Try Again!");
         }
 
         // final receipt para sa boarding house
@@ -723,7 +721,7 @@ public class Main {
         if (payment >= totalBill) {
             System.out.printf("CHANGE      : %.2f%n", change);
         } else {
-            System.out.printf("BALANCE     : %.2f%n", balance);
+            System.out.println("==== INSUFFICIENT PAYMENT ====");
         }
         
         System.out.println("STATUS      : " + tenants[index][STATUS]);
